@@ -26,6 +26,10 @@ def shell(t, body, root, path, title, extra=""):
     foot = (f'<footer class="wrap"><p>{t["f_copy"]}</p><nav aria-label="Digio"><a href="https://digio.es">Digio</a>'
             f'<a href="{REPO}/blob/main/docs/guide.md">{t["f_guide"]}</a><a href="{REPO}/releases">{t["f_rel"]}</a>'
             f'<a href="{REPO}/blob/main/LICENSE">{t["f_lic"]}</a><a href="{root}{"es/" if es else ""}privacy/">{t["f_priv"]}</a></nav></footer>')
+    links = "" if path == "404.html" else f"""<link rel="canonical" href="{SITE}{path}">
+<link rel="alternate" hreflang="en" href="{SITE}{plain}">
+<link rel="alternate" hreflang="es" href="{SITE}es/{plain}">
+"""
     return f"""<!doctype html>
 <html lang="{t['lang']}">
 <head>
@@ -37,10 +41,7 @@ def shell(t, body, root, path, title, extra=""):
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="{root}assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png">
-<link rel="canonical" href="{SITE}{path}">
-<link rel="alternate" hreflang="en" href="{SITE}{plain}">
-<link rel="alternate" hreflang="es" href="{SITE}es/{plain}">
-<meta property="og:type" content="website">
+{links}<meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{t['desc']}">
 <meta property="og:url" content="{SITE}{path}">
