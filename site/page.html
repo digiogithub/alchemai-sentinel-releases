@@ -1,0 +1,104 @@
+<header class="nav" id="nav">
+  <a class="brand" href="#top"><img src="{{root}}assets/icon.svg" alt="" width="32" height="32">Sentinel</a>
+  <nav class="links" id="menu" aria-label="{{menu}}">
+    <a href="#how">{{nav_how}}</a><a href="#no">{{nav_no}}</a><a href="#limits">{{nav_limits}}</a><a href="#faq">{{nav_faq}}</a>
+    <a class="lang" href="{{other_url}}" hreflang="{{other_lang}}" lang="{{other_lang}}">{{other_name}}</a>
+  </nav>
+  <a class="btn small" href="#install">{{cta}}</a>
+  <button class="toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="{{menu}}"><i></i><i></i></button>
+</header>
+<main id="top">
+<section class="hero wrap">
+  <div class="copy">
+    <h1>{{h1}}</h1>
+    <p class="lede">{{lede}}</p>
+    <a class="btn" href="#install">{{cta}}</a>
+    <p class="proof">{{proof}}</p>
+  </div>
+  <figure class="demo" id="demo" data-state="wait" aria-label="{{demo_label}}">
+    <figcaption>{{demo_label}}</figcaption>
+    <div class="term" role="group" aria-label="{{demo_agent}}">
+      <p class="bar">{{demo_agent}}</p>
+<pre><b>$</b> sentinel run --project shop \
+    --secret gh-token \
+    --reason "{{d_reason_v}}" \
+    -- gh run list --repo acme/shop --limit 1
+<span aria-live="polite"><span class="w">sentinel: {{demo_wait}}</span><span class="y">completed  success  deploy  main
+exit 0</span><span class="n">sentinel: denied: the request was denied
+exit 123</span></span></pre>
+    </div>
+    <div class="phone">
+      <p class="bar">{{demo_app}}</p>
+      <dl>
+        <div><dt>{{d_host}}</dt><dd>build01</dd></div>
+        <div><dt>{{d_what}}</dt><dd>{{d_what_v}}</dd></div>
+        <div><dt>{{d_effect}}</dt><dd>{{d_effect_v}}</dd></div>
+        <div><dt>{{d_secret}}</dt><dd class="mono">gh-token</dd></div>
+      </dl>
+      <p class="k">{{d_cmd}}</p>
+      <ol class="mono"><li>/usr/bin/gh</li><li>run</li><li>list</li><li>--repo</li><li>acme/shop</li><li>--limit</li><li>1</li></ol>
+      <p class="k">{{d_reason}}</p><p class="v">{{d_reason_v}}</p>
+      <div class="act w"><button type="button" class="deny" data-to="no">{{d_deny}}</button><button type="button" class="ok" data-to="yes">{{d_ok}}</button></div>
+      <div class="act y"><p>{{d_done_ok}}</p><button type="button" class="deny" data-to="wait">{{d_again}}</button></div>
+      <div class="act n"><p>{{d_done_no}}</p><button type="button" class="deny" data-to="wait">{{d_again}}</button></div>
+    </div>
+    <p class="note">{{demo_note}}</p>
+  </figure>
+</section>
+
+<section class="wrap problem reveal"><h2>{{problem_h}}</h2><p>{{problem_p}}</p></section>
+
+<section class="wrap" id="how">
+  <h2 class="reveal">{{how_h}}</h2>
+  <ol class="steps">
+    <li class="reveal"><h3>{{s1_h}}</h3><p>{{s1_p}}</p></li>
+    <li class="reveal"><h3>{{s2_h}}</h3><p>{{s2_p}}</p></li>
+    <li class="reveal"><h3>{{s3_h}}</h3><p>{{s3_p}}</p></li>
+  </ol>
+</section>
+
+<section class="wrap benefits">
+  <h2 class="reveal">{{ben_h}}</h2>
+  <div class="rows">
+    <article class="reveal"><h3>{{b1_h}}</h3><p>{{b1_p}}</p><pre>sentinel run --secret db-url -- /usr/bin/psql -c "select 1"</pre></article>
+    <article class="reveal"><h3>{{b2_h}}</h3><p>{{b2_p}}</p><pre>sentinel open aws-read --ttl 12h --reason "night check"</pre></article>
+    <article class="reveal"><h3>{{b3_h}}</h3><p>{{b3_p}}</p><pre>sentinel run --project web -- ssh deploy@web1.example.com 'systemctl status nginx'</pre></article>
+    <article class="reveal"><h3>{{b4_h}}</h3><p>{{b4_p}}</p><pre>sudo sentinel audit</pre></article>
+  </div>
+</section>
+
+<section class="band" id="no"><div class="wrap split">
+  <div class="reveal"><h2>{{no_h}}</h2><p>{{no_p}}</p></div>
+  <dl class="cases reveal">
+    <div><dt>{{n1}}</dt><dd>{{n1r}}</dd></div><div><dt>{{n2}}</dt><dd>{{n2r}}</dd></div><div><dt>{{n3}}</dt><dd>{{n3r}}</dd></div><div><dt>{{n4}}</dt><dd>{{n4r}}</dd></div><div><dt>{{n5}}</dt><dd>{{n5r}}</dd></div>
+  </dl>
+</div></section>
+
+<section class="wrap tagline"><p id="tagline">{{tag_words}}</p></section>
+
+<section class="wrap split" id="limits">
+  <div class="reveal"><h2>{{lim_h}}</h2><p>{{lim_p}}</p></div>
+  <div class="limits">
+    <article class="reveal"><h3>{{l1_h}}</h3><p>{{l1_p}}</p></article>
+    <article class="reveal"><h3>{{l2_h}}</h3><p>{{l2_p}}</p></article>
+    <article class="reveal"><h3>{{l3_h}}</h3><p>{{l3_p}}</p></article>
+  </div>
+</section>
+
+<section class="band" id="install"><div class="wrap">
+  <h2>{{ins_h}}</h2><p class="intro">{{ins_p}}</p>
+  <ol class="install">
+    <li><h3>{{i1_h}}</h3>
+      <div class="tabs"><h4>{{i1_deb}}</h4>{{cmd_deb}}<h4>{{i1_curl}}</h4>{{cmd_curl}}</div>
+      <p>{{i1_note}}</p></li>
+    <li><h3>{{i2_h}}</h3>{{cmd_setup}}<p>{{i2_note}}</p></li>
+    <li><h3>{{i3_h}}</h3>{{cmd_run}}<p>{{i3_note}}</p></li>
+    <li><h3>{{i4_h}}</h3>{{cmd_skill}}<p>{{i4_note}}</p></li>
+  </ol>
+  <p class="intro">{{ins_more}}</p>
+</div></section>
+
+<section class="wrap split" id="faq"><h2 class="reveal">{{faq_h}}</h2><div class="faq">{{faq}}</div></section>
+
+<section class="wrap end reveal"><h2>{{end_h}}</h2><p>{{end_p}}</p><a class="btn" href="#install">{{cta}}</a></section>
+</main>
