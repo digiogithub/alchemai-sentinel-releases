@@ -4,7 +4,7 @@ Your coding agents use your credentials without ever seeing them. An agent asks 
 command with a secret, you read that exact command on your phone and approve it with your
 fingerprint, and the agent gets only the output.
 
-**Website:** https://digiogithub.github.io/alchemai-sentinel-releases/
+**Website:** https://sentinel.alchemai.es/
 
 This repository has the installers, the skill for agents, the guide and the website. The
 source code is not here. Copyright (c) 2026 Digio. All rights reserved: see

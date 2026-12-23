@@ -4,7 +4,7 @@ import html, json, pathlib, re, shutil, sys
 from text import T
 
 REPO = "https://github.com/digiogithub/alchemai-sentinel-releases"
-SITE = "https://digiogithub.github.io/alchemai-sentinel-releases/"
+SITE = "https://sentinel.alchemai.es/"
 LATEST = REPO + "/releases/latest/download"
 CMD = {
     "deb": f'cd "$(mktemp -d)"\ncurl -fsSLO {LATEST}/alchemai-sentinel_amd64.deb\nsudo apt install ./alchemai-sentinel_amd64.deb\n'
@@ -86,7 +86,7 @@ for i, base in enumerate(("", "es/")):
     back = f'<main id="top" class="wrap plain"><p><a href="../">{t["back"]}</a></p><h1>{t["priv_h"]}</h1>{t["priv_body"]}</main>'
     write(base + "privacy/index.html", shell(t, back, "../" + root, base + "privacy/", f'{t["priv_h"]} | AlchemAI Sentinel'))
 t = {k: v[0] for k, v in T.items()}
-root = "/alchemai-sentinel-releases/"
+root = "/"
 write("404.html", shell(t, f'<main id="top" class="wrap plain"><h1>This door leads nowhere</h1><p>The page does not exist or has moved. '
       f'<span lang="es">La página no existe o se ha movido.</span></p><p><a class="btn" href="{root}">{t["back"]}</a></p></main>',
       root, "404.html", "Page not found | AlchemAI Sentinel", '<meta name="robots" content="noindex">\n'))
